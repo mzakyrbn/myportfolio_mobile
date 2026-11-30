@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:myportfolio_mobile/widgets/left_drawer.dart';
 import 'package:myportfolio_mobile/widgets/navigation_card.dart';
-import 'package:myportfolio_mobile/screens/project_form.dart';
+import 'package:myportfolio_mobile/screens/experience_form.dart';
 import 'package:myportfolio_mobile/screens/Education_form.dart';
+import 'package:myportfolio_mobile/screens/Experience_list_screen.dart';
+import 'package:myportfolio_mobile/screens/Education_list_screen.dart';
 
 class MyHomePage extends StatelessWidget {
 	MyHomePage({super.key});
@@ -12,9 +14,9 @@ class MyHomePage extends StatelessWidget {
 	final String kelas = "PBP D";
 	
 	final List<ItemHomepage> items = [
-		ItemHomepage("Lihat Proyek", Icons.folder, Colors.lightGreenAccent),
-		ItemHomepage("Tambah Proyek", Icons.add_circle, Colors.deepPurple, ProjectFormPage()),
-		ItemHomepage("Lihat Edukasi", Icons.folder, Colors.deepOrangeAccent),
+		ItemHomepage("Lihat Pengalaman", Icons.folder, Colors.lightGreenAccent, ExperienceListScreen()),
+		ItemHomepage("Tambah Pengalaman", Icons.add_circle, Colors.deepPurple, ExperienceFormPage()),
+		ItemHomepage("Lihat Edukasi", Icons.folder, Colors.deepOrangeAccent, EducationListScreen()),
     	ItemHomepage("Tambah Edukasi", Icons.add_circle, Colors.brown, EducationFormPage()),
     	ItemHomepage("Logout", Icons.logout, Colors.indigoAccent),
 	];

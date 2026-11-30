@@ -1,28 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:myportfolio_mobile/widgets/left_drawer.dart';
 
-class ProjectFormPage extends StatefulWidget {
-  const ProjectFormPage({super.key});
+class ExperienceFormPage extends StatefulWidget {
+  const ExperienceFormPage({super.key});
 
   @override
-  State<ProjectFormPage> createState() => _ProjectFormPageState();
+  State<ExperienceFormPage> createState() => _ExperienceFormPageState();
 }
 
-class _ProjectFormPageState extends State<ProjectFormPage> {
+class _ExperienceFormPageState extends State<ExperienceFormPage> {
   final _formKey = GlobalKey<FormState>();
 
-  String _projectName = "";
+  String _title = "";
   String _description = "";
-  String _category = "Web Development"; // default
-  String _technologies = "";
-  String _projectLink = "";
+  String _category = "Full-Time"; // default
+  String _thumbnail = "";
+  String _ended_at = "";
 
   final List<String> _categories = [
-    'Web Development',
-    'Mobile Development',
-    'Machine Learning',
-    'Data Science',
-    'Other',
+    'Full-Time',
+    'Research',
+    'Volunteer',
+    'Intership',
+    'Part-Time',
+    'Freelance',
   ];
 
   @override
@@ -31,7 +32,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
       appBar: AppBar(
         title: const Center(
           child: Text(
-            'Add Project Form',
+            'Add Experience Form',
           ),
         ),
         backgroundColor: Colors.indigo,
@@ -44,25 +45,25 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // === Project Name ===
+              // === Experience Title ===
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: TextFormField(
                   decoration: InputDecoration(
-                    hintText: "Nama Proyek",
-                    labelText: "Nama Proyek",
+                    hintText: "Nama Pengalaman",
+                    labelText: "Nama Pengalaman",
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(5.0),
                     ),
                   ),
                   onChanged: (String? value) {
                     setState(() {
-                      _projectName = value!;
+                      _title = value!;
                     });
                   },
                   validator: (String? value) {
                     if (value == null || value.trim().isEmpty) {
-                      return "Nama proyek tidak boleh kosong!";
+                      return "Nama pengalaman tidak boleh kosong!";
                     }
                     return null;
                   },
@@ -75,8 +76,8 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
               child: TextFormField(
                 maxLines: 5,
                 decoration: InputDecoration(
-                hintText: "Deskripsi Proyek",
-                labelText: "Deskripsi Proyek",
+                hintText: "Deskripsi Pengalaman",
+                labelText: "Deskripsi Pengalaman",
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(5.0),
                 ),
@@ -88,7 +89,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                 },
                 validator: (String? value) {
                 if (value == null || value.trim().isEmpty) {
-                  return "Deskripsi proyek tidak boleh kosong!";
+                  return "Deskripsi Pengalaman tidak boleh kosong!";
                 }
                 return null;
                 },
@@ -100,7 +101,7 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                 padding: const EdgeInsets.all(8.0),
                 child: DropdownButtonFormField<String>(
                   decoration: InputDecoration(
-                    labelText: "Kategori Proyek",
+                    labelText: "Kategori Pengalaman",
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(5.0),
                     ),
@@ -120,39 +121,59 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                 ),
               ),
 
-              // === Technologies ===
+              // === thumbnail ===
               Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: TextFormField(
-                decoration: InputDecoration(
-                hintText: "Contoh: Flutter, Django, Figma",
-                labelText: "Teknologi yang Digunakan",
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(5.0),
-                ),
-                ),
-                onChanged: (String? value) {
-                setState(() {
-                  _technologies = value!;
-                });
-                },
+                padding: const EdgeInsets.all(8.0),
+                child: TextFormField(
+                  keyboardType: TextInputType.url,
+                  textInputAction: TextInputAction.next,
+                  autocorrect: false,
+                  decoration: InputDecoration(
+                    hintText: "https://example.com/photo.jpg",
+                    labelText: "URL foto pengalaman",
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5.0),
+                    ),
+                  ),
+                  validator: (String? value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return null; // Optional field
+                    }
+
+                    final uri = Uri.tryParse(value.trim());
+
+                    if (uri == null ||
+                        !uri.hasScheme ||
+                        !uri.hasAuthority ||
+                        uri.host.isEmpty ||
+                        !(uri.scheme == 'http' || uri.scheme == 'https')) {
+                      return 'Masukkan URL yang valid (http/https)';
+                    }
+
+                    return null;
+                  },
+                  onChanged: (String value) {
+                    setState(() {
+                      _thumbnail = value.trim();
+                    });
+                  },
                 ),
               ),
 
-              // === Project Link ===
+              // === Experience End ===
               Padding(
               padding: const EdgeInsets.all(8.0),
               child: TextFormField(
                 decoration: InputDecoration(
-                  hintText: "URL Proyek (opsional)",
-                  labelText: "Tautan Proyek",
+                  hintText: "tanggal pengalaman berakhir(opsional)",
+                  labelText: "tanggal pengalaman berakhir",
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(5.0),
                   ),
                 ),
                 onChanged: (String? value) {
                   setState(() {
-                    _projectLink = value!;
+                    _ended_at = value!;
                   });
                 },
                 ),
@@ -178,11 +199,11 @@ class _ProjectFormPageState extends State<ProjectFormPage> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                Text('Nama Proyek: $_projectName'),
+                                Text('Nama Pengalaman: $_title'),
                                 Text('Deskripsi: $_description'),
                                 Text('Kategori: $_category'),
-                                Text('Teknologi: $_technologies'),
-                                Text('Tautan: $_projectLink'),
+                                Text('Thumbnail: $_thumbnail'),
+                                Text('Berakhir Pada: $_ended_at'),
                                 ],
                               ),
                               ),

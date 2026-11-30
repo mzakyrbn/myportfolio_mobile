@@ -5,14 +5,14 @@ import 'package:myportfolio_mobile/services/api_client.dart';
 import 'package:myportfolio_mobile/widgets/left_drawer.dart';
 import 'package:provider/provider.dart';
 
-class ProjectListScreen extends StatefulWidget {
-  const ProjectListScreen({super.key});
+class EducationListScreen extends StatefulWidget {
+  const EducationListScreen({super.key});
 
   @override
-  State<ProjectListScreen> createState() => _ProjectListScreenState();
+  State<EducationListScreen> createState() => _EducationListScreenState();
 }
 
-class _ProjectListScreenState extends State<ProjectListScreen> {
+class _EducationListScreenState extends State<EducationListScreen> {
   late Future<List<Education>> _educationsFuture;
 
   @override
@@ -32,7 +32,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Achievements: Projects')),
+      appBar: AppBar(title: const Text('Achievements: Educations')),
       drawer: const LeftDrawer(),
       body: FutureBuilder<List<Education>>(
         future: _educationsFuture,
@@ -49,7 +49,7 @@ class _ProjectListScreenState extends State<ProjectListScreen> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Failed to load projects: ${snapshot.error}',
+                      'Failed to load educations: ${snapshot.error}',
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 12),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:myportfolio_mobile/screens/education_form.dart';
 import 'package:myportfolio_mobile/screens/menu.dart';
-import 'package:myportfolio_mobile/screens/project_form.dart';
+import 'package:myportfolio_mobile/screens/experience_form.dart';
 import 'package:myportfolio_mobile/screens/login_screen.dart';
 import 'package:myportfolio_mobile/services/auth_state.dart';
 import 'package:myportfolio_mobile/widgets/auth_guard.dart';
@@ -62,7 +62,7 @@ class LeftDrawer extends StatelessWidget {
           // Add Project (requires authentication)
           ListTile(
             leading: const Icon(Icons.add_circle_outline),
-            title: const Text('Add Project'),
+            title: const Text('Add Experience'),
             onTap: () async {
               final loggedIn = await ensureLoggedIn(context);
 
@@ -71,7 +71,7 @@ class LeftDrawer extends StatelessWidget {
               Navigator.pushReplacement(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => ProjectFormPage(),
+                  builder: (context) => ExperienceFormPage(),
                 ),
               );
             },
