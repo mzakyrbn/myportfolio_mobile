@@ -44,7 +44,7 @@ class ApiClient {
     required String token,
   }) async {
     final response = await _client.post(
-      _uri('api/v1/educations/'),
+      _uri('/api/v1/educations/'),
       headers: {
         'Accept': 'application/json',
         'Authorization': 'Token $token',
@@ -59,7 +59,7 @@ class ApiClient {
     return Education.fromJson(decoded);
   }
 
-    Future<List<Experience>> getExperiences() async {
+  Future<List<Experience>> getExperiences() async {
     final response = await _client.get(
       _uri('/api/v1/experiences/'),
       headers: const {'Accept': 'application/json'},
